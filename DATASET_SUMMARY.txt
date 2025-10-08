@@ -1,0 +1,224 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  5G AI AGENTS - DATASET REQUIREMENTS SUMMARY                 ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          📊 CRITICAL DATASETS (3)                            │
+│                    Must collect in first 4 hours                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+🔴 DATASET 1: ADR-Agent (Anomaly Detection & Remediation)
+   ├─ File: adr_training_data.csv
+   ├─ Size: 3,500 rows × 10 columns (~500 KB)
+   ├─ Collection: 4 hours real-time + anomaly injection
+   ├─ Features: cpu_usage, memory_usage, active_ues, active_sessions,
+   │            registration_rate, session_success_rate, error_count,
+   │            network_latency_ms, packet_loss_percent
+   ├─ Labels: normal (70%), cpu_anomaly (10%), memory_anomaly (10%),
+   │          network_anomaly (5%), ue_surge (3%), session_failure (2%)
+   └─ Usage: Train Isolation Forest to detect 5 types of anomalies
+
+🔴 DATASET 2: Predictive-Agent (Load Forecasting)
+   ├─ File: predictive_timeseries.csv
+   ├─ Size: 2,000 rows × 9 columns (~300 KB)
+   ├─ Collection: 4 hours real-time + synthetic generation
+   ├─ Features: timestamp, active_ues, registration_rate, session_rate,
+   │            hour_of_day, day_of_week, is_weekend, is_holiday, external_event
+   ├─ Pattern: Daily peaks (12pm, 6pm), weekend reduction, hourly patterns
+   └─ Usage: Train LSTM/Prophet to forecast load 15-60 minutes ahead
+
+🔴 DATASET 3: Experience-Agent (QoE Classification)
+   ├─ File: qoe_classification.csv
+   ├─ Size: 1,000 rows × 10 columns (~200 KB)
+   ├─ Collection: 4 hours real-time + synthetic generation
+   ├─ Features: timestamp, ue_id, service_type, latency_ms, jitter_ms,
+   │            packet_loss_percent, throughput_mbps, handover_count,
+   │            signal_strength_dbm
+   ├─ Labels: excellent (40%), good (35%), fair (15%), poor (10%)
+   └─ Usage: Train Random Forest to classify user experience quality
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         🟡 SECONDARY DATASETS (2)                            │
+│                   Can use synthetic/hand-crafted                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+🟡 DATASET 4: INO-Agent (Intent-based Orchestrator)
+   ├─ File: intent_policy_pairs.json
+   ├─ Size: 100 JSON pairs (~50 KB)
+   ├─ Collection: Hand-crafted + paraphrased variations
+   ├─ Format: {"intent": "natural language", "policy": {structured_json}}
+   ├─ Categories: QoS (15), Scaling (15), Security (10), Routing (10), Monitoring (10)
+   └─ Usage: Fine-tune LLM (Llama-3-8B) to translate intent → policy
+
+🟡 DATASET 5: Coordinator-Agent (Multi-Agent RL)
+   ├─ File: marl_simulation_data.parquet
+   ├─ Size: 20,000 rows × 30 columns (~5 MB)
+   ├─ Collection: Simulated environment (1,000 episodes)
+   ├─ Format: state_vector, agent_proposals, coordinator_action, reward, next_state
+   ├─ State: 30 dimensions (network metrics + agent proposals + context)
+   └─ Usage: Train PPO (RL) to coordinate actions from multiple agents
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                      🟢 NO TRAINING NEEDED (2)                               │
+│                    Template-based or logging only                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+🟢 DATASET 6: Executor-Agent (Action Execution)
+   ├─ File: action_execution_logs.jsonl
+   ├─ Purpose: Audit trail only (not used for ML training)
+   ├─ Format: One JSON object per line (log entry)
+   └─ Content: timestamp, source_agent, action_type, execution_status, metrics
+
+🟢 DATASET 7: Explainability-Agent (AI Explanations)
+   ├─ File: explanation_templates.json
+   ├─ Size: 30 templates (~20 KB)
+   ├─ Purpose: Generate human-readable explanations using SHAP + templates
+   └─ Method: Template-based with dynamic value filling
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         📊 DATASET SIZE SUMMARY                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Total Datasets:     7 files
+Total Data Rows:    26,600 rows
+Total Data Size:    ~6 MB (raw data)
+Collection Time:    4 hours
+Training Time:      ~2.5 hours
+Total Model Size:   ~38 MB (trained models)
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          ⏰ 4-HOUR TIMELINE                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+HOUR 1 (00:00-01:00): Baseline Data Collection
+├─ Collect normal operation metrics
+├─ 3 collectors running in parallel
+└─ Output: 2,450 + 1,400 + 700 = 4,550 rows
+
+HOUR 2 (01:00-02:00): Anomaly Injection
+├─ Inject 13 synthetic anomalies
+├─ CPU spikes, memory pressure, network delays, UE surges
+└─ Output: +1,050 anomaly rows
+
+HOUR 3 (02:00-03:00): Synthetic Data Generation
+├─ Generate 7 days of time-series patterns
+├─ Create QoE samples with varying conditions
+├─ Hand-craft 100 intent-policy pairs
+├─ Simulate 1,000 RL episodes
+└─ Output: +20,000 synthetic rows
+
+HOUR 4 (03:00-04:00): Model Training
+├─ Train 5 ML models in parallel
+├─ Isolation Forest, LSTM, Random Forest, PPO
+└─ Output: 4 trained models ready for deployment
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                        🎯 DATASET COLLECTION PLAN                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+STEP 1: Setup Environment (5 minutes)
+  $ python3 -m venv venv
+  $ source venv/bin/activate
+  $ pip install -r requirements.txt
+
+STEP 2: Verify Network Access (2 minutes)
+  $ curl http://13.204.169.29:9998/metrics/real-time
+  # Should return: {"timestamp":"...","active_ues":2,"cpu_usage":4.5,...}
+
+STEP 3: Start Data Collection (1 command, 4 hours)
+  $ python scripts/run_full_pipeline.py
+
+STEP 4: Monitor Progress (check every 30 minutes)
+  $ watch -n 30 "ls -lh datasets/ && tail -5 logs/pipeline.log"
+
+STEP 5: Validate Results (after 4 hours)
+  $ python scripts/validate_datasets.py
+  $ python scripts/test_inference.py
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                       ✅ SUCCESS CRITERIA                                    ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+After 4 hours, you should have:
+
+✅ DATASETS
+  [✓] adr_training_data.csv         (3,500 rows)
+  [✓] predictive_timeseries.csv     (2,000 rows)
+  [✓] qoe_classification.csv        (1,000 rows)
+  [✓] intent_policy_pairs.json      (100 pairs)
+  [✓] marl_simulation_data.parquet  (20,000 rows)
+
+✅ MODELS
+  [✓] adr_model.pkl                 (Isolation Forest, Accuracy >90%)
+  [✓] predictive_model.h5           (LSTM, MAPE <15%)
+  [✓] experience_model.pkl          (Random Forest, F1 >85%)
+  [✓] coordinator_model.pth         (PPO, Avg Reward >5)
+
+✅ VALIDATION
+  [✓] No missing values in datasets
+  [✓] Label distributions match specifications
+  [✓] Models load and predict without errors
+  [✓] Test inference produces sensible results
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                      🚀 QUICK START COMMAND                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+# Run this ONE command to do everything:
+python scripts/run_full_pipeline.py
+
+# What it does:
+# 1. Creates datasets/ directory
+# 2. Collects baseline data (1 hour)
+# 3. Injects anomalies (1 hour)
+# 4. Generates synthetic data (1 hour)
+# 5. Trains all models (1 hour)
+# 6. Validates results
+# 7. Saves everything to models/
+
+# Then you're ready to deploy! 🎉
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         📚 DOCUMENTATION MAP                                 ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+├─ README.md (Start here!)
+│  └─ Project overview, quick start, success checklist
+│
+├─ DATASET_SPECIFICATIONS.md (Detailed reference)
+│  └─ Exact schemas, collection methods, quality criteria
+│
+├─ QUICK_START_DATA_COLLECTION.md (Step-by-step guide)
+│  └─ Hour-by-hour breakdown, commands, troubleshooting
+│
+├─ DATASET_OVERVIEW.md (Visual guide)
+│  └─ Data flow diagrams, dependency matrix, checklists
+│
+└─ DATASET_SUMMARY.txt (This file)
+   └─ Quick reference card for printing
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          🎯 NEXT STEPS                                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+YOU ARE HERE → Documentation complete! ✅
+
+NEXT → Create data collection scripts
+
+Would you like me to generate:
+
+  [ ] Data collection scripts (collect_adr_data.py, etc.)
+  [ ] Synthetic data generators
+  [ ] Model training scripts  
+  [ ] Validation scripts
+  [ ] Full pipeline orchestrator
+  [ ] ALL OF THE ABOVE
+
+Reply with your choice to continue! 🚀
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║            Built with ❤️ for autonomous 5G network management               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+
